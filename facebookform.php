@@ -17,94 +17,40 @@
         <h2>Đăng ký</h2>
         <p class="sub">Nhanh chóng và dễ dàng.</p>
 
-        <form>
+        <form method ="post">
             <div class="name">
-                <input type="text" placeholder="Họ">
-                <input type="text" placeholder="Tên">
+                <input type="text" name= "ho" placeholder="Họ">
+                <input type="text" name= "ten" placeholder="Tên">
             </div>
 
-            <input type="text" placeholder="Số di động hoặc email">
-            <input type="password" placeholder="Mật khẩu">
+            <input type="text" name = "contact" placeholder="Số di động hoặc email">
+            <input type="password" name = "password" placeholder="Mật khẩu">
 
             <label>Ngày sinh</label>
             <div class="birthday">
                 <select name="day">
                      <option value="">Ngày</option>
-                        <option>1</option>
-                        <option>2</option>
-                        <option>3</option>
-                        <option>4</option>
-                        <option>5</option>
-                        <option>6</option>
-                        <option>7</option>
-                        <option>8</option>
-                        <option>9</option>
-                        <option>10</option>
-                        <option>11</option>
-                        <option>12</option>
-                        <option>13</option>
-                        <option>14</option>
-                        <option>15</option>
-                        <option>16</option>
-                        <option>17</option>
-                        <option>18</option>
-                        <option>19</option>
-                        <option>20</option>
-                        <option>21</option>
-                        <option>22</option>
-                        <option>23</option>
-                        <option>24</option>
-                        <option>25</option>
-                        <option>26</option>
-                        <option>27</option>
-                        <option>28</option>
-                        <option>29</option>
-                        <option>30</option>
-                        <option>31</option>
+                        <?php
+                            for ($i = 1; $i <= 31; $i++) {
+                                echo "<option value='$i'>$i</option>";
+                            }
+                        ?>
                 </select>
                 <select name= "month">
                     <option value="">Tháng</option>
-                    <option>Tháng 1</option>
-                    <option>Tháng 2</option>
-                    <option>Tháng 3</option>
-                    <option>Tháng 4</option>
-                    <option>Tháng 5</option>
-                    <option>Tháng 6</option>
-                    <option>Tháng 7</option>
-                    <option>Tháng 8</option>
-                    <option>Tháng 9</option>
-                    <option>Tháng 10</option>
-                    <option>Tháng 11</option>
-                    <option>Tháng 12</option>
+                    <?php
+                        for ($i = 1; $i <= 12; $i++) {
+                            echo "<option value='$i'>Tháng $i</option>";
+                        }
+                    ?>
                 </select>
                 <select name= "year">
                     <option value="">Năm</option>
-                    <option>2025</option>
-                    <option>2024</option>
-                    <option>2023</option>
-                    <option>2022</option>
-                    <option>2021</option>
-                    <option>2020</option>
-                    <option>2019</option>
-                    <option>2018</option>
-                    <option>2017</option>
-                    <option>2016</option>
-                    <option>2015</option>
-                    <option>2014</option>
-                    <option>2013</option>
-                    <option>2012</option>
-                    <option>2011</option>
-                    <option>2010</option>
-                    <option>2009</option>
-                    <option>2008</option>
-                    <option>2007</option>
-                    <option>2006</option>
-                    <option>2005</option>
-                    <option>2004</option>
-                    <option>2003</option>
-                    <option>2002</option>
-                    <option>2001</option>
-                    <option>2000</option>
+                    <?php
+                        for ($i = date("Y"); $i >= 1900; $i--) {
+                            echo "<option value='$i'>$i</option>";
+                        }
+                    ?>
                 </select>
             </div>
 
@@ -112,17 +58,17 @@
                 <div class="gender">
                     <label class="gender-item">
                         <span>Nữ</span>
-                        <input type="radio" name="gender">
+                        <input type="radio" name="gender" value="Nữ">
                     </label>
 
                     <label class="gender-item">
                         <span>Nam</span>
-                        <input type="radio" name="gender">
+                        <input type="radio" name="gender" value="Nam">
                     </label>
 
                     <label class="gender-item">
-                        <span>Tùy chỉnh</span>
-                        <input type="radio" name="gender">
+                        <span>Không Công Khai</span>
+                        <input type="radio" name="gender" value="Không Công Khai">
                     </label>
                 </div>
 
@@ -133,8 +79,29 @@
                 bất cứ lúc nào
             </p>
 
-            <button type="submit">Đăng ký</button>
+            <button type="submit" name = "submit">Đăng ký</button>
         </form>
+        <?php
+            if (isset($_POST['submit'])) {
+                echo "<div style='margin-top:20px; background:#eef; padding:10px;'>";
+                echo "<h3>Dữ liệu bạn đã nhập:</h3>";
+
+                echo "Họ: " . ($_POST['ho'] ?? '') . "<br>";
+                echo "Tên: " . ($_POST['ten'] ?? '') . "<br>";
+                echo "Liên hệ: " . ($_POST['contact'] ?? '') . "<br>";
+                echo "Mật khẩu: " . ($_POST['password'] ?? '') . "<br>";
+
+                echo "Ngày sinh: " 
+                    . ($_POST['day'] ?? '') . " / "
+                    . ($_POST['month'] ?? '') . " / "
+                    . ($_POST['year'] ?? '') . "<br>";
+
+                echo "Giới tính: " . ($_POST['gender'] ?? 'Chưa chọn');
+
+                echo "</div>";
+            }
+        ?>
+
     </div>
 </div>
 </body>
